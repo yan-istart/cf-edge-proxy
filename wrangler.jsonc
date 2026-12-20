@@ -8,15 +8,15 @@
 
   // 非敏感默认配置可写在这里；UUID 等敏感项请用 `wrangler secret put` 注入。
   "vars": {
-    "HOST": "vpn.istartstudio.cn",
     "WS_PATH": "/",
     "NODE_NAME": "CF-EdgeProxy",
     "DOH_URL": "https://1.1.1.1/dns-query"
+    // "HOST": "proxy.example.com",   // 对外自定义域名；留空则取请求域名
     // "PROXYIP": "proxyip.example.com:443",
     // "PREFERRED_IPS": "cf.090227.xyz:443#优选A, 1.2.3.4:2053#香港",
     // "SUB_TOKEN": "可自定义的订阅路径令牌"
-  },
+  }
 
-  // Zone 激活后绑定自定义域名到 Worker。
-  "routes": [{ "pattern": "vpn.istartstudio.cn", "custom_domain": true }]
+  // 绑定自定义域名到 Worker（Zone 需已激活）。按需改成你自己的域名后取消注释：
+  // "routes": [{ "pattern": "proxy.example.com", "custom_domain": true }]
 }
