@@ -1,0 +1,24 @@
+# 本地开发用环境变量示例。复制为 .dev.vars 后填写（.dev.vars 已被 .gitignore 忽略）。
+# 生产环境请用 `wrangler secret put <名字>` 注入敏感项。
+
+# 一个或多个 UUID，逗号分隔（多设备 / 家人共用）。生成：uuidgen | tr A-Z a-z
+UUID=
+
+# 对外自定义域名（Zone 激活后使用）。留空则取请求域名。
+HOST=
+
+# 订阅路径令牌，留空则默认用第一个 UUID。访问 https://HOST/<SUB_TOKEN>
+SUB_TOKEN=
+
+# ProxyIP：访问「托管在 Cloudflare 上的网站」时的中转落地，可留空。
+# 形如 proxyip.example.com 或 1.2.3.4:443，可多个逗号分隔。
+PROXYIP=
+
+# 优选 IP 列表（留空则用内置默认）。用 scripts/speedtest.sh 实测后覆盖。
+# 形如 cf.090227.xyz:443#优选A, 1.2.3.4:2053#香港
+PREFERRED_IPS=
+
+# 可选 SOCKS5 出站落地，形如 user:pass@host:port 或 host:port
+SOCKS5=
+# 置 1 表示只走 SOCKS5（关闭直连）
+SOCKS5_ONLY=

@@ -1,0 +1,22 @@
+{
+  // Cloudflare Worker 部署配置。详见 https://developers.cloudflare.com/workers/wrangler/configuration/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-edge-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2024-09-23",
+  // 出站 TCP（cloudflare:sockets）无需额外 flag，仅需较新的 compatibility_date。
+
+  // 非敏感默认配置可写在这里；UUID 等敏感项请用 `wrangler secret put` 注入。
+  "vars": {
+    "WS_PATH": "/",
+    "NODE_NAME": "CF-EdgeProxy",
+    "DOH_URL": "https://1.1.1.1/dns-query"
+    // "HOST": "proxy.example.com",   // 对外自定义域名；留空则取请求域名
+    // "PROXYIP": "proxyip.example.com:443",
+    // "PREFERRED_IPS": "cf.090227.xyz:443#优选A, 1.2.3.4:2053#香港",
+    // "SUB_TOKEN": "可自定义的订阅路径令牌"
+  }
+
+  // 自定义域名路由在 Zone 激活后由脚本写入，或改用下面的 routes：
+  // "routes": [{ "pattern": "proxy.example.com", "custom_domain": true }]
+}

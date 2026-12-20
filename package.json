@@ -1,0 +1,22 @@
+{
+  "name": "cf-edge-proxy",
+  "version": "0.1.0",
+  "description": "基于 Cloudflare Workers 的自建边缘代理（VLESS over WebSocket + TLS），自带优选 IP、订阅生成与本地测速脚本。",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "speedtest": "bash scripts/speedtest.sh"
+  },
+  "license": "MIT",
+  "author": "yan-istart",
+  "homepage": "https://github.com/yan-istart/cf-edge-proxy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yan-istart/cf-edge-proxy.git"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
